@@ -5281,7 +5281,9 @@
         throw new Error('send failed');
       }
     } catch (err) {
-      setStatus('Something went wrong. Please email me at <a href="mailto:'+EMAIL+'" style="color:inherit;text-decoration:underline;">'+EMAIL+'</a> or message me on ' + waLink + '.', false);
+      console.error('Contact form send failed', err);
+      const mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent('Name: ' + payload.name + '\nEmail: ' + payload.email + '\nPackage: ' + payload.package + '\nPreferred days/times: ' + payload.preferred_days_times + '\n\n' + payload.message);
+      setStatus('Sorry, the form could not send. <a href="'+mailto+'" style="color:inherit;text-decoration:underline;">Send your request by email</a> or message me on ' + waLink + '.', false);
     } finally {
       btn.disabled = false;
     }
