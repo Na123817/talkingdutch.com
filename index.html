@@ -3446,6 +3446,8 @@ html body nav > a#tab-contact.active:not(:hover) { background: transparent !impo
 html body .page-title .orange-part { color: #e87722 !important; -webkit-text-fill-color: #e87722 !important; }
 html body .footer-col-heading::after { display: none !important; }
 html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; padding: 0.3rem 0.9rem !important; text-shadow: 0 0 18px rgba(232,119,34,0.85), 0 0 8px rgba(232,119,34,0.6), 0 0 3px #0a0603 !important; }
+/* Page headings hidden on every screen size: the subtext line stays under each page photo */
+html body .page:not(#home) .page-title[id] { display: none !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
 </style>
 </head>
 <body>
@@ -3529,7 +3531,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 <div class="page" id="courseware">
   <div class="content">
     <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="courseware-bg-bikepath-v2-m.webp"><img src="courseware-bg-bikepath-v2.webp" alt="Parent and child mountain biking through Dutch dunes" loading="lazy" decoding="async"></picture></figure>
-    <div class="page-head"><div class="page-title" id="coursewareTitle"></div>
+    <div class="page-head"><div class="page-title" id="coursewareTitle"></div><p class="page-sub">All the materials you need, for every level from A1 to C2</p>
     </div>
     
     <div class="home-section-label cw-kicker">What you get</div>
@@ -3548,7 +3550,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
   <!-- PACKAGES SECTION -->
   <div class="services-wrap">
     <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="packages-bg-cheeseboard-v2-m.webp"><img src="packages-bg-cheeseboard-v2.webp" alt="Dutch cheeses on a wooden board by a farmhouse window" loading="lazy" decoding="async"></picture></figure>
-    <div class="page-head"><div class="page-title" id="servicesTitle"></div>
+    <div class="page-head"><div class="page-title" id="servicesTitle"></div><p class="page-sub">Courses for integration exams, study, or travel, avg. €20 p/hour</p>
     </div>
     
     <div class="pkg-intro">
@@ -4175,7 +4177,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
   <div class="page-hero">
     <div class="page-hero-inner">
       <div class="pt-label" style="display:none">Curriculum</div>
-      <div class="page-title" id="syllabusTitle"></div>
+      <div class="page-title" id="syllabusTitle"></div><p class="page-sub">What you learn at each level, A1 to C2</p>
         </div>
   </div>
   <div class="page-content">
@@ -4726,7 +4728,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 <div class="page" id="faq">
   <div class="content">
     <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="faq-bg-library-m.webp"><img src="faq-bg-library.webp" alt="Smiling student studying Dutch on a laptop in an office at night" loading="lazy" decoding="async"></picture></figure>
-    <div class="page-head"><div class="page-title" id="faqTitle"></div>
+    <div class="page-head"><div class="page-title" id="faqTitle"></div><p class="page-sub">Answers about lessons, levels, exams and payment</p>
     </div>
     
     <div class="orange-panel">
@@ -5327,7 +5329,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 <div class="page" id="about">
   <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="about-bg-canalhouse-v7-m.webp"><img src="about-bg-canalhouse-v7.webp" alt="Thatched house with flower garden and boats on a canal in Giethoorn" loading="lazy" decoding="async"></picture></figure>
   <div class="content" style="max-width:860px;">
-    <div class="page-head"><div class="page-title" id="aboutTitle"></div>
+    <div class="page-head"><div class="page-title" id="aboutTitle"></div><p class="page-sub">Your teacher, the Dutch language and the culture behind it</p>
     </div>
     
 
@@ -5464,7 +5466,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
   <div class="page-hero">
     <div class="page-hero-inner">
       <div class="pt-label" style="display:none">Insights</div>
-      <div class="page-title" id="blogTitle"></div>
+      <div class="page-title" id="blogTitle"></div><p class="page-sub">Tips, myths and study advice to help you learn Dutch faster</p>
         </div>
   </div>
   <div class="page-content">
@@ -5704,7 +5706,7 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 <div class="page" id="contact">
   <figure class="page-photo"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="contact-bg-tulips-v3-m.webp"><img src="contact-bg-tulips-v4.webp" alt="Family walking through a colourful tulip field" loading="lazy" decoding="async"></picture></figure>
   <div class="contact-page">
-    <div class="page-head"><div class="page-title" id="contactTitle"></div>
+    <div class="page-head"><div class="page-title" id="contactTitle"></div><p class="page-sub">Book a lesson or package and see how you can pay</p>
     </div>
     <div class="booking-section">
     <div class="booking-inner">
