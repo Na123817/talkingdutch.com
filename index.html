@@ -1549,6 +1549,11 @@
   @media (min-width: 1200px) { html body #about.page .page-sub { translate: calc(-50% + 70px) 0 !important; } }
   /* Homepage title: one line on desktop, in cream rather than orange */
   @media (min-width: 768px) { html body #home #heroTitle #heroLine1 { white-space: nowrap !important; color: #F3E7D3 !important; -webkit-text-fill-color: #F3E7D3 !important; } }
+  /* About: How I Teach cards, solid orange front and black back */
+  html body #about.page.page:not(#zz):not(#zy) .about-approach-card .gflip-front.gflip-front { background: linear-gradient(160deg, #F08A3C, #E87722, #C25F17) !important; border: 1px solid #E87722 !important; border-top: 2px solid #FFB366 !important; box-shadow: none !important; }
+  html body #about.page.page:not(#zz):not(#zy) .about-approach-card .gflip-front.gflip-front * { color: #1a0d04 !important; -webkit-text-fill-color: #1a0d04 !important; }
+  html body #about.page.page:not(#zz):not(#zy) .about-approach-card .gflip-front.gflip-front svg, html body #about.page.page:not(#zz):not(#zy) .about-approach-card .gflip-front.gflip-front svg * { stroke: #1a0d04 !important; }
+  html body #about.page.page:not(#zz):not(#zy) .about-approach-card .gflip-back.gflip-back { background: #000 !important; border: 1px solid #000 !important; border-top: 2px solid #000 !important; box-shadow: none !important; }
   /* Lower the homepage photo so the top of the head stays in frame */
   html body #home.page .page-photo img { object-position: center 0% !important; }
   /* Nav tabs: larger text with a dark outline so names read over bright photos */
@@ -5345,7 +5350,55 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
 
     </div>
 
-  <div style="margin-bottom:3rem;">
+  
+
+
+    <!-- Why Dutch section -->
+    <div style="margin-bottom:3.5rem;">
+      <div class="home-section-label">The language</div>
+      <h2 class="home-section-title sec-title" style="margin-bottom:1.8rem;">Why Learn Dutch?</h2>
+      <div class="about-language-grid">
+        <div class="about-language-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+          <div class="about-language-title">25 Million Speakers</div>
+          <div class="about-language-body">Dutch is spoken in the Netherlands, Flanders (Belgium) and Suriname, and is an official language in Aruba, Curaçao and Sint Maarten.</div>
+        </div>
+<div class="gflip-back">
+          <div class="about-language-title">25 Million Speakers</div>
+          <div class="about-language-body">Dutch is spoken in the Netherlands, Flanders (Belgium) and Suriname, and is an official language in Aruba, Curaçao and Sint Maarten.</div>
+        </div>
+</div>
+</div>
+        <div class="about-language-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+          <div class="about-language-title">Close to English</div>
+          <div class="about-language-body">For English speakers, Dutch is one of the easiest languages to learn. Many words are almost the same: <em>water, hand, arm, winter, warm</em>. And the grammar follows clear rules.</div>
+        </div>
+<div class="gflip-back">
+          <div class="about-language-title">Close to English</div>
+          <div class="about-language-body">For English speakers, Dutch is one of the easiest languages to learn. Many words are almost the same: <em>water, hand, arm, winter, warm</em>. And the grammar follows clear rules.</div>
+        </div>
+</div>
+</div>
+        <div class="about-language-card">
+<div class="gflip-inner">
+<div class="gflip-front">
+          <div class="about-language-title">Work &amp; Integration</div>
+          <div class="about-language-body">Dutch opens doors to jobs in the Netherlands and Belgium. If you're settling in the Netherlands, you'll need it for the <em>inburgering</em> (civic integration) exam.</div>
+        </div>
+<div class="gflip-back">
+          <div class="about-language-title">Work &amp; Integration</div>
+          <div class="about-language-body">Dutch opens doors to jobs in the Netherlands and Belgium. If you're settling in the Netherlands, you'll need it for the <em>inburgering</em> (civic integration) exam.</div>
+        </div>
+</div>
+</div>
+
+      </div>
+    </div>
+
+        <div style="margin-bottom:3rem;">
       <div class="syl-head"><div class="home-section-label">The approach</div><h2 class="home-section-title sec-title">How I Teach</h2></div>
       <div class="about-approach-grid">
         <div class="about-approach-card">
@@ -5406,52 +5459,6 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
 </div>
       </div>
       
-    </div>
-
-
-    <!-- Why Dutch section -->
-    <div style="margin-bottom:3.5rem;">
-      <div class="home-section-label">The language</div>
-      <h2 class="home-section-title sec-title" style="margin-bottom:1.8rem;">Why Learn Dutch?</h2>
-      <div class="about-language-grid">
-        <div class="about-language-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-          <div class="about-language-title">25 Million Speakers</div>
-          <div class="about-language-body">Dutch is spoken in the Netherlands, Flanders (Belgium) and Suriname, and is an official language in Aruba, Curaçao and Sint Maarten.</div>
-        </div>
-<div class="gflip-back">
-          <div class="about-language-title">25 Million Speakers</div>
-          <div class="about-language-body">Dutch is spoken in the Netherlands, Flanders (Belgium) and Suriname, and is an official language in Aruba, Curaçao and Sint Maarten.</div>
-        </div>
-</div>
-</div>
-        <div class="about-language-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-          <div class="about-language-title">Close to English</div>
-          <div class="about-language-body">For English speakers, Dutch is one of the easiest languages to learn. Many words are almost the same: <em>water, hand, arm, winter, warm</em>. And the grammar follows clear rules.</div>
-        </div>
-<div class="gflip-back">
-          <div class="about-language-title">Close to English</div>
-          <div class="about-language-body">For English speakers, Dutch is one of the easiest languages to learn. Many words are almost the same: <em>water, hand, arm, winter, warm</em>. And the grammar follows clear rules.</div>
-        </div>
-</div>
-</div>
-        <div class="about-language-card">
-<div class="gflip-inner">
-<div class="gflip-front">
-          <div class="about-language-title">Work &amp; Integration</div>
-          <div class="about-language-body">Dutch opens doors to jobs in the Netherlands and Belgium. If you're settling in the Netherlands, you'll need it for the <em>inburgering</em> (civic integration) exam.</div>
-        </div>
-<div class="gflip-back">
-          <div class="about-language-title">Work &amp; Integration</div>
-          <div class="about-language-body">Dutch opens doors to jobs in the Netherlands and Belgium. If you're settling in the Netherlands, you'll need it for the <em>inburgering</em> (civic integration) exam.</div>
-        </div>
-</div>
-</div>
-
-      </div>
     </div>
 
     <!-- Portrait (outside the box) -->
