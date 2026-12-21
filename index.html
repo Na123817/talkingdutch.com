@@ -4096,69 +4096,70 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
     </div>
 
     <div class="price-table-wrap">
-      <div class="price-table-title">Full overview</div>
+      <style>.price-table tr.pt-clickable{cursor:pointer;transition:background .2s}.price-table tr.pt-clickable:hover,.price-table tr.pt-clickable:focus-visible{background:rgba(232,119,34,.14);outline:none}</style>
+    <div class="price-table-title">Full overview</div>
       <table class="price-table">
         <thead>
           <tr><th>Package</th><th>Total price</th><th>Per hour</th><th>Lessons</th><th>Timeframe</th></tr>
         </thead>
         <tbody>
-          <tr>
+          <tr class="pt-clickable" onclick="bookTrial()" tabindex="0">
             <td data-label="Package" class="pt-pkg">Trial lesson</td>
             <td data-label="Total price" class="pt-price">€12</td>
             <td data-label="Per hour">€24</td>
             <td data-label="Lessons">30 minutes (1 lesson)</td>
             <td data-label="Timeframe">Once, to get started</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('1 Hour - €25')" tabindex="0">
             <td data-label="Package" class="pt-pkg">1 hour</td>
             <td data-label="Total price" class="pt-price">€25</td>
             <td data-label="Per hour">€25</td>
             <td data-label="Lessons">60 minutes (1 lesson)</td>
             <td data-label="Timeframe">Within 30 days</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('4 Hours - €96')" tabindex="0">
             <td data-label="Package" class="pt-pkg">4 hours</td>
             <td data-label="Total price" class="pt-price">€96</td>
             <td data-label="Per hour">€24</td>
             <td data-label="Lessons">240 minutes (4 lessons)</td>
             <td data-label="Timeframe">Within 45 days</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('8 Hours - €184')" tabindex="0">
             <td data-label="Package" class="pt-pkg">8 hours</td>
             <td data-label="Total price" class="pt-price">€184</td>
             <td data-label="Per hour">€23</td>
             <td data-label="Lessons">480 minutes (8 lessons)</td>
             <td data-label="Timeframe">Within 60 days</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('12 Hours - €270')" tabindex="0">
             <td data-label="Package" class="pt-pkg">12 hours</td>
             <td data-label="Total price" class="pt-price">€270</td>
             <td data-label="Per hour">€22.50</td>
             <td data-label="Lessons">720 minutes (12 lessons)</td>
             <td data-label="Timeframe">Within 90 days</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('20 Hours - €440')" tabindex="0">
             <td data-label="Package" class="pt-pkg">20 hours</td>
             <td data-label="Total price" class="pt-price">€440</td>
             <td data-label="Per hour">€22</td>
             <td data-label="Lessons">1200 minutes (20 lessons)</td>
             <td data-label="Timeframe">About 10 weeks</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('50 Hours - €1,050')" tabindex="0">
             <td data-label="Package" class="pt-pkg">50 hours (A1 → A2)</td>
             <td data-label="Total price" class="pt-price">€1,050</td>
             <td data-label="Per hour">€21</td>
             <td data-label="Lessons">3000 minutes (50 lessons)</td>
             <td data-label="Timeframe">About 6 months</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('100 Hours - €1,900')" tabindex="0">
             <td data-label="Package" class="pt-pkg">100 hours (one B-level step)</td>
             <td data-label="Total price" class="pt-price">€1,900</td>
             <td data-label="Per hour">€19</td>
             <td data-label="Lessons">6000 minutes (100 lessons)</td>
             <td data-label="Timeframe">About 8 months</td>
           </tr>
-          <tr>
+          <tr class="pt-clickable" onclick="addToCart('150 Hours - €2,625')" tabindex="0">
             <td data-label="Package" class="pt-pkg">150 hours (C1 → C2)</td>
             <td data-label="Total price" class="pt-price">€2,625</td>
             <td data-label="Per hour">€17.50</td>
