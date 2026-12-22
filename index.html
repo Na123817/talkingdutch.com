@@ -3475,6 +3475,16 @@ html body nav .nav-logo:hover { background: rgba(232,119,34,0.2) !important; pad
 /* Page headings hidden on every screen size: the subtext line stays under each page photo */
 html body .page:not(#home) .page-title[id] { display: none !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
 </style>
+<style>
+/* Homepage trial button and the two booking paths on Contact */
+html body #home .hero-book { font: 700 0.95rem 'Orbitron', sans-serif; letter-spacing: 0.04em; color: #1a0d04; background: #FFA24D; border: 0; border-radius: 999px; padding: 0.95rem 1.7rem; cursor: pointer; }
+html body #home .hero-book:hover, html body #home .hero-book:focus-visible { background: #FFB366; }
+html body #contact .book-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 auto 2.5rem; max-width: 720px; }
+html body #contact .book-path { border: 1px solid rgba(255,162,77,0.55); border-radius: 14px; padding: 1.1rem 1.2rem; text-align: center; background: rgba(0,0,0,0.45); }
+html body #contact .book-path h3 { color: #FFA24D; font: 700 1rem 'Orbitron', sans-serif; margin: 0 0 0.5rem; }
+html body #contact .book-path p { color: #F0DCB8; margin: 0; line-height: 1.5; }
+@media (max-width: 600px) { html body #contact .book-paths { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <div class="site-bg" id="siteBg"></div>
@@ -3519,6 +3529,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
 
       <div class="hero-text">
         <h1 class="hero-title" id="heroTitle" style="margin:0;"><span id="heroLine1" style="display:block;min-height:1.2em;">Talking Dutch online? Practice in private with a native speaker</span></h1>
+        <div class="hero-cta"><button type="button" class="hero-book" onclick="bookTrial()">Book your €12 trial</button></div>
       </div>
     </div>
   </div>
@@ -3863,7 +3874,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
             <div class="price-amount"><span class="dollar">€</span><span class="big">25</span></div>
             <div class="price-per">/1 Hour on Google Meet</div>
             <div class="price-tier">Single lesson</div>
-            <button class="btn-purchase" onclick="addToCart('1 Hour - €25')">Purchase</button>
+            <button class="btn-purchase" onclick="addToCart('1 Hour - €25')">Add to cart</button>
             <p class="price-note">A full private lesson. Book it any time within 30 days.</p>
             <ul class="price-features">
               <li>1 lesson of 60 minutes</li>
@@ -3895,7 +3906,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
             <div class="price-amount"><span class="dollar">€</span><span class="big">96</span></div>
             <div class="price-per">/4 Hours on Google Meet</div>
             <div class="price-tier">4-hour package</div>
-            <button class="btn-purchase" onclick="addToCart('4 Hours - €96')">Purchase</button>
+            <button class="btn-purchase" onclick="addToCart('4 Hours - €96')">Add to cart</button>
             <p class="price-note">One lesson a week for a month.</p>
             <ul class="price-features">
               <li>4 lessons of 60 minutes</li>
@@ -3927,7 +3938,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
             <div class="price-amount"><span class="dollar">€</span><span class="big">184</span></div>
             <div class="price-per">/8 Hours on Google Meet</div>
             <div class="price-tier">8-hour package</div>
-            <button class="btn-purchase" onclick="addToCart('8 Hours - €184')">Purchase</button>
+            <button class="btn-purchase" onclick="addToCart('8 Hours - €184')">Add to cart</button>
             <p class="price-note">Two lessons a week for a month.</p>
             <ul class="price-features">
               <li>8 lessons of 60 minutes</li>
@@ -3959,7 +3970,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
             <div class="price-amount"><span class="dollar">€</span><span class="big">270</span></div>
             <div class="price-per">/12 Hours on Google Meet</div>
             <div class="price-tier">12-hour package</div>
-            <button class="btn-purchase" onclick="addToCart('12 Hours - €270')">Purchase</button>
+            <button class="btn-purchase" onclick="addToCart('12 Hours - €270')">Add to cart</button>
             <p class="price-note">Two lessons a week for about six weeks.</p>
             <ul class="price-features">
               <li>12 lessons of 60 minutes</li>
@@ -3991,7 +4002,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
             <div class="price-amount"><span class="dollar">€</span><span class="big">440</span></div>
             <div class="price-per">/20 Hours on Google Meet</div>
             <div class="price-tier">20-hour package</div>
-            <button class="btn-purchase" onclick="addToCart('20 Hours - €440')">Purchase</button>
+            <button class="btn-purchase" onclick="addToCart('20 Hours - €440')">Add to cart</button>
             <p class="price-note">Two lessons a week for about ten weeks.</p>
             <ul class="price-features">
               <li>20 lessons of 60 minutes</li>
@@ -4023,7 +4034,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
             <div class="price-amount"><span class="dollar">€</span><span class="big">1,050</span></div>
             <div class="price-per">/50 Hours on Google Meet</div>
             <div class="price-tier">50-hour package</div>
-            <button class="btn-purchase" onclick="addToCart('50 Hours - €1,050')">Purchase</button>
+            <button class="btn-purchase" onclick="addToCart('50 Hours - €1,050')">Add to cart</button>
             <p class="price-note">Two lessons a week for about six months.</p>
             <ul class="price-features">
               <li>50 lessons of 60 minutes</li>
@@ -4055,7 +4066,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
             <div class="price-amount"><span class="dollar">€</span><span class="big">1,900</span></div>
             <div class="price-per">/100 Hours on Google Meet</div>
             <div class="price-tier">100-hour package</div>
-            <button class="btn-purchase" onclick="addToCart('100 Hours - €1,900')">Purchase</button>
+            <button class="btn-purchase" onclick="addToCart('100 Hours - €1,900')">Add to cart</button>
             <p class="price-note">A full step at B level: 100 lessons plus 100 hours of homework.</p>
             <ul class="price-features">
               <li>100 lessons of 60 minutes</li>
@@ -4087,7 +4098,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
             <div class="price-amount"><span class="dollar">€</span><span class="big">2,625</span></div>
             <div class="price-per">/150 Hours on Google Meet</div>
             <div class="price-tier">150-hour package</div>
-            <button class="btn-purchase" onclick="addToCart('150 Hours - €2,625')">Purchase</button>
+            <button class="btn-purchase" onclick="addToCart('150 Hours - €2,625')">Add to cart</button>
             <p class="price-note">Our biggest package. You can always add extra hours.</p>
             <ul class="price-features">
               <li>150 lessons of 60 minutes</li>
@@ -5754,6 +5765,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
     </div>
     <div class="booking-section">
     <div class="booking-inner">
+      <div class="book-paths"><div class="book-path"><h3>Trial lesson</h3><p>Pay €12, then pick a time.</p></div><div class="book-path"><h3>Package</h3><p>Send your order, get payment details by email, pay, then book your lessons.</p></div></div>
       <div class="home-section-label">Getting started</div>
       <h2 class="home-section-title">Start with a 30-minute trial</h2>
             <div class="booking-cal-wrap">
@@ -5861,7 +5873,7 @@ html body .page:not(#home) .page-title[id] { display: none !important; visibilit
           </div>
 
                 </div>
-        <p class="payment-intl-note"><strong>Payment details come only from vanhassel1988@gmail.com or this website.</strong> Click the Revolut logo to pay in euros. Click the Wise logo for the 12 USD trial.</p>
+        <p class="payment-intl-note"><strong>Payment details come only from vanhassel1988@gmail.com or this website.</strong> Click the Revolut logo to pay in euros. Click the Wise logo for the €12 trial.</p>
         <p class="payment-intl-note"><strong>Paying from outside Europe?</strong> No problem. Pay in USD or another currency; the amount is converted automatically. You can also pay by IBAN, by credit card, or in a separate currency.</p>
       </div>
   </div>
@@ -6062,7 +6074,7 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
     <p class="nr-note" id="nrCartDisc" style="text-align:left;margin:0 0 .6rem;"></p>
     <p class="nr-note" style="text-align:left;margin:0 0 .6rem;">Combine two or more packages for a discount: 10+ hours 1%, 25+ hours 3%, 50+ hours 5%, 100+ hours 8%. Bonus minutes: 10+ meetings 30 min, 25+ meetings 60 min, 50 meetings 120 min.</p>
     <div class="nr-total"><span>Total</span><strong id="nrCartTotal">€0</strong></div>
-    <button type="button" class="nr-cta" id="nrCheckout">Request this order</button>
+    <button type="button" class="nr-cta" id="nrCheckout">Send order</button>
     <p class="nr-note">No payment now. I confirm your order and send payment details by email.</p>
     <p class="nr-note">If nothing opens, email <a href="mailto:vanhassel1988@gmail.com">vanhassel1988@gmail.com</a> directly.</p>
   </div>
@@ -6070,7 +6082,7 @@ f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts&&d
 
 <script>
 (function () {
-  var L = {"search": "Search", "searchph": "Search packages, FAQ, syllabus, blog…", "nores": "No results. Try another keyword.", "links": "Useful links", "login": "Login", "register": "Register", "cart": "Cart", "close": "Close", "l_book": "Book a trial lesson", "l_syl": "Syllabus", "l_faq": "FAQ", "l_terms": "Terms & Conditions", "l_priv": "Privacy Policy", "l_other": "Nederlandse versie (.nl)", "other_url": "https://talkingdutch.nl", "lg_title": "Talking Dutch Account", "lg_text": "Your personal progress tracker is a private link that Jonathan shared with you when you started lessons. Can't find it? Message me and I'll resend it.", "lg_wa": "Message Jonathan on WhatsApp", "lg_new": "Not a student yet? Register", "c_title": "Your cart", "c_empty": "Your cart is empty. Choose a package on the Packages page.", "c_browse": "Browse packages", "c_total": "Total", "c_go": "Request this order", "c_note": "No payment now. I confirm your order and send payment details by email.", "c_remove": "Remove", "order": "Order request:", "pages": {"home": "Home", "about": "About us", "courseware": "Courseware", "services": "Packages", "syllabus": "Syllabus", "faq": "FAQ", "blog": "Blog", "contact": "Contact", "terms": "Terms", "privacy": "Privacy"}};
+  var L = {"search": "Search", "searchph": "Search packages, FAQ, syllabus, blog…", "nores": "No results. Try another keyword.", "links": "Useful links", "login": "Login", "register": "Register", "cart": "Cart", "close": "Close", "l_book": "Book a trial lesson", "l_syl": "Syllabus", "l_faq": "FAQ", "l_terms": "Terms & Conditions", "l_priv": "Privacy Policy", "l_other": "Nederlandse versie (.nl)", "other_url": "https://talkingdutch.nl", "lg_title": "Talking Dutch Account", "lg_text": "Your personal progress tracker is a private link that Jonathan shared with you when you started lessons. Can't find it? Message me and I'll resend it.", "lg_wa": "Message Jonathan on WhatsApp", "lg_new": "Not a student yet? Register", "c_title": "Your cart", "c_empty": "Your cart is empty. Choose a package on the Packages page.", "c_browse": "Browse packages", "c_total": "Total", "c_go": "Send order", "c_note": "No payment now. I confirm your order and send payment details by email.", "c_remove": "Remove", "order": "Order request:", "pages": {"home": "Home", "about": "About us", "courseware": "Courseware", "services": "Packages", "syllabus": "Syllabus", "faq": "FAQ", "blog": "Blog", "contact": "Contact", "terms": "Terms", "privacy": "Privacy"}};
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'td_cart_v1';
   var cart = [];
