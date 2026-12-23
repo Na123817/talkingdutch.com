@@ -98,7 +98,7 @@ footer a{margin:0 .6rem}
 <main>
   <section><h2>What we work on</h2><ul class="list"><li>First steps: greetings, introductions, numbers, dates and time</li><li>The sounds of Dutch: ui, ij, the g, and spelling out loud</li><li>Me and my world: family, home, work, study and free time</li><li>Daily life: shopping, getting around, health and appointments</li><li>Grammar step by step: past tense, modal verbs, de and het, separable verbs</li><li>Living in the Netherlands: society, forms, short texts and A2 exam practice</li></ul></section>
   <section><h2>How it works</h2><div class="grid4"><div class="card"><h3>Live on Google Meet</h3><p>Real conversation with me, a full 60 minutes every lesson.</p></div><div class="card"><h3>Made for you</h3><p>The €12 trial sets your goals, level and pace.</p></div><div class="card"><h3>Session recaps</h3><p>A personal visual recap card after every meeting, with your key points and next steps.</p></div><div class="card"><h3>Help between lessons</h3><p>Questions? Ask me on WhatsApp or by email.</p></div></div></section>
-  <section><h2>Levels, time & price</h2><div class="card facts"><p>The full A1 → A2 step takes about 100 hours: about 50 hours of lessons and 50 hours of homework.</p><p>The 50-hour package covers the lessons for that whole step for €1,050 (€21 per hour). Not ready to commit? Start with the €12 trial, then an 8- or 12-hour package.</p><p>I speak Dutch, English, Spanish and Portuguese, so I can explain things in a language you know.</p><p><a href="index.html#services">See all packages →</a></p></div></section>
+  <section><h2>Levels, time & price</h2><div class="card facts"><p>The full A1 → A2 step takes about 100 hours: about 50 hours of lessons and 50 hours of homework.</p><p>The 50-hour package covers the lessons for that whole step for €1,050 (€21 per hour). Not ready to commit? Start with the €12 trial, then an 8- or 12-hour package.</p><p>I speak Dutch and English, and I can explain things clearly in fluent English.</p><p><a href="index.html#services">See all packages →</a></p></div></section>
   <section><h2>What students say</h2><div class="revs"><blockquote class="card"><div class="stars" aria-label="5/5">★★★★★</div><p>“Well organized content and keeping me engaged. Definitely helping me improve!”</p><cite>Matt<span>USA, New York</span></cite></blockquote><blockquote class="card"><div class="stars" aria-label="5/5">★★★★★</div><p>“Jonathan is very good at teaching a language and has a lot of resources to provide and to help give you consistent learning to help you achieve your goals.”</p><cite>Jazzy<span>Australia, Melbourne</span></cite></blockquote></div></section>
   <section><h2>Questions</h2><div class="card"><details><summary>Do I need any prior knowledge of Dutch?</summary><p>No. You can start from zero.</p></details><details><summary>Which package is best for a beginner?</summary><p>Start with the €12 trial lesson. After that, the 8-hour or 12-hour package is a good way to build a routine. The 50-hour package covers the lessons for the full A1 → A2 step.</p></details><details><summary>What do I need before my first lesson?</summary><p>Just a laptop, tablet or phone with a microphone and a stable internet connection.</p></details></div></section>
   <section class="cta"><h2>Ready to start?</h2><p>Book a 30-minute trial lesson for €12. We check your level, talk about your goals and make a plan.</p><a class="pill" href="index.html#contact">Book a €12 trial</a></section>
@@ -111,12 +111,12 @@ footer a{margin:0 .6rem}
 <style>
 /* Paragraphs set as even blocks */
 .td-block { box-sizing: border-box; hyphens: manual; margin-left: auto !important; margin-right: auto !important; }
-.td-block.td-multi { text-align: justify !important; text-align-last: center !important; }
-.td-block.td-multi.td-full { text-align-last: justify !important; }
+html body .td-block.td-multi:not(#_):not(#_) { text-align: justify !important; text-align-last: center !important; }
+html body .td-block.td-multi:not(#_):not(#_).td-full { text-align-last: justify !important; }
 .td-block:not(.td-multi) { text-align: center !important; }
 </style>
 <script>
-/* Paragraphs that share a parent get the same width: the narrowest that keeps their line count */
+/* Paragraphs that share a parent get the same width */
 (function () {
   var groups = new Map();
   document.querySelectorAll('.lead, .facts p').forEach(function (p) {
@@ -139,19 +139,39 @@ footer a{margin:0 .6rem}
     return (Math.max.apply(null, line.map(function (r) { return r.right; })) - Math.min.apply(null, line.map(function (r) { return r.left; }))) /
       (p.getBoundingClientRect().width - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight));
   }
+  /* Choose the widest width whose last lines come out (nearly) full, so every line has the same length */
   function fit(ps) {
-    var width = 0, max = 0;
-    ps.forEach(function (p) { p.style.width = ''; p.classList.remove('td-multi', 'td-full'); });
+    var max = 0;
+    ps.forEach(function (p) { p.style.width = ''; p.style.letterSpacing = ''; p.classList.remove('td-multi', 'td-full'); });
     ps.forEach(function (p) { max = Math.max(max, p.offsetWidth); });
     if (!max) return;
+    function set(w) { ps.forEach(function (p) { p.style.setProperty('width', w + 'px', 'important'); }); }
+    set(max);
+    var base = ps.map(lines), best = max, bestScore = -1;
+    for (var w = max; w >= max * 0.55; w -= 1) {
+      set(w);
+      var n = ps.map(lines);
+      if (n.some(function (v, i) { return v > base[i] + 1; })) break;
+      var score = Math.min.apply(null, ps.map(function (p, i) { return n[i] > 1 ? lastFill(p) : 1; }));
+      score = Math.min(score, 0.93);
+      if (score > bestScore) { bestScore = score; best = w; }
+      if (bestScore >= 0.93) break;
+    }
+    set(best);
+    /* if a last line is still short, open or tighten the letter spacing very slightly until it fills */
     ps.forEach(function (p) {
-      p.style.width = max + 'px';
-      if (lines(p) < 2) return;
-      var h = p.offsetHeight, lo = max / 2, hi = max;
-      while (hi - lo > 1) { var mid = (lo + hi) / 2; p.style.width = mid + 'px'; if (p.offsetHeight > h) lo = mid; else hi = mid; }
-      width = Math.max(width, Math.ceil(hi));
+      var n = lines(p);
+      if (n < 2 || lastFill(p) >= 0.93) return;
+      var normal = parseFloat(getComputedStyle(p).letterSpacing) || 0;
+      for (var i = 1; i <= 60; i++) {
+        var d = (i % 2 ? Math.ceil(i / 2) : -i / 2) * 0.02;
+        if (d < -0.3) continue;
+        p.style.setProperty('letter-spacing', (normal + d) + 'px', 'important');
+        if (lines(p) <= n + 1 && lastFill(p) >= 0.93) return;
+      }
+      p.style.letterSpacing = '';
     });
-    ps.forEach(function (p) { p.style.width = (width || max) + 'px'; p.classList.toggle('td-multi', lines(p) > 1); if (p.classList.contains('td-multi')) p.classList.toggle('td-full', lastFill(p) > 0.82); });
+    ps.forEach(function (p) { p.classList.toggle('td-multi', lines(p) > 1); if (p.classList.contains('td-multi')) p.classList.toggle('td-full', lastFill(p) > 0.82); });
   }
   groups.forEach(function (ps, box) {
     var last = 0;
